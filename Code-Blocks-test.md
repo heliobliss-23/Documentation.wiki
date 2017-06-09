@@ -1,6 +1,5 @@
-#!/usr/bin/env python
-
-   import sys, paramiko
+`#!/usr/bin/env python
+import sys, paramiko
 
 if len(sys.argv) < 5:
     print "args missing"
@@ -50,4 +49,4 @@ try:
     print stdout.read(),
 
 finally:
-    client.close()
+    client.close()`
