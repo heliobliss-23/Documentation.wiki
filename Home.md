@@ -1,118 +1,101 @@
-Welcome to the Documentation wiki!
-Network Operating Systems
-This page is an attempt to maintain a list of all network operating systems (NOSs) and network-centric applications that that are available in the market today, in no particular order.
-Network Operating Systems
-Sometimes it can be hard to tell the difference between a dis-agreggated  “operating system” which is modular and open source or a full stack (closed) solution. Where its a full-stack product, I’ll list it as an OS. 
-Cumulus Networks
-Cumulus Linux is a Debian based Linux distribution that runs on a variety of commodity hardware. Cumulus is active in the Open Compute Project and contributed multiple projects back to the community.
-•	Open Network Install Environment(ONIE) contributed to the OCP
-•	ifupdown2 now in Debian stable
-Cumulus Networks | Linux Network OS
-Big Switch Switch Light
-Switch Light OS is an SDN-centric NOS that Big Switch has developed to closely integrate with whitebox hardware and ensure that OpenFlow-like functions will operate on the current generation of switching silicon for the data center.
-•	Built on Linux
-•	Open-sourced to form the basis of Open Network Linux (see next)
-Big Switch Networks, Inc. | The Leader in Open Software Defined Networking
-Open Network Linux
-Open Network Linux (ONL) is a Linux distribution for “bare metal” switches, that is, network forwarding devices built from commodity components. ONL uses ONIE to install onto on-board flash memory.
-•	Open Network Linux is a part of the Open Compute Project
-•	Currently ONL is OpenFlow-centric
-Open Network Linux
-PICA8
-PicOS is qualified to run bare metal switches from several manufacturers. Pica8 sells PicOS separately or bundled with their own whitebox switches.
-•	Switching and routing stack built on the XORP routing community (General public license now owned by Pica8)
-•	Switching and routing support for existing networks
-•	Open-vSwitch (OVS) support and CrossFlow technology enables mixing of switching, routing and OpenFlow traffic
-picOS
-Dell Systems
-FTOS was originally developed by Force10 Networks. Dell acquired Force10 and has continued to develop the NOS with new features. At the same time, Dell Networks has embraced partnerships with Cumulus and BigSwitch to sell Whitebrand (or britebox) switching using open network hardware for those customers who want choices for NOS on their hardware.
-Network Hardware – Switches, Routers – Dell
-IPinFusion
-OcNOS™ is a NOS  for data center and enterprise networking, including advanced capabilities such as extensive protocol support for MPLS (Multiprotocol Label Switching). Available for OCP hardware.
-IPFusion has previously been OEMing its operating system to network vendors in a modular format and many vendors routing protocols are actually ZebOS components. Management APIs may also be provided by ZebOS. (See also Tail-F)
-IP Infusion
-Cisco Systems
-Cisco has had many operating systems over the decades and several of them are listed here.
-IOS – a monolithic operating system that runs single threaded on a wide range of CPUs. Designed and developed in a different era. Obsolete at current time and on life support for recalcitrant customers. The software architecture was a product of its time and made it prone to memory leaks and packaging problems for different CPUs and motherboards. It was difficult to fix bugs and hard to add features. Bugs would often reappear in the mainline due to internal problems with library management at compile time.
-IOS-SX – a fork of IOS was made in the mid-2000s, with Ethernet Switching features added to the code. It had all the limitations of IOS and took some years to stabilise into a reliable operating system. Many customers remain fearful to move on based on the pain experienced to date. Attempts to modularise this code and support modern features like process restart, ISSU, etc have been abandoned due to poor results (aka bugs).
-•	Supports Spanning Tree
-•	Instant Access is an 802.1BR implementation for Cat6800 family and acts like a virtual stacking function
-•	Backward compatibility remains vital for many customers and will be around for many years to come
-IOS-XE – Addresses to IOS monolithic problem by abstracting some modules.
-•	The underlying operating system is based on a Linux distro but there is no access to it
-•	Runs on multi-core CPUs
-•	Isolates control plane and data plane in the software architecture
-•	Stabilises the operational interfaces for SNMP, XML, HTTP for external operations
-•	Runs on multiple hardware platforms from different business units but mostly in the mid-to-low end market (perhaps reflecting the its rumoured skunkworks development internally)
-Since, historically, IOS has served as an Operating System as well as providing the key Routing Infrastructure, there has always been an aspect of Platform Dependent (PD) and Platform Independent (PI) code within IOS. IOS XE allows the platform dependent code to be abstracted from a single monolithic image. By moving drivers outside of IOS, IOS XE enables a more purely PI-focused IOS process. This provides a more efficient software delivery model for both the core IOS team, as well as platform developers, since the software can be developed, packaged and released independently. LINK
-NX-OS – “Nexus Operating System” was developed to replace IOS-SX and modernise Cisco’s internal development process and tooling for software. Targeted at the Data Centre and
-•	A highly customised version Linux is the base operating system
-•	Support for multiple CPUs (although most versions use only one CPU)
-•	Multithreaded preemptive multitasking capabilities
-•	Support for Virtual Device Contexts and 802.1BR–called Fabric Extensions (FEX) by Cisco
-•	Implements memory protected process for process recovery and fault detection
-•	Fault detection through process monitoring to detect internal errors
-Cisco NX-OS Software – Cisco
-IOS-XR – The premium, high-end operating system developed internally by Cisco using a range of third party software.
-•	Preemptive, memory protected, multitasking, microkernel-based operating system
-•	Uses QNX as the operating system kernel on CRS and ASR families. Uses Linux kernel on NCS family where routing functions and the system administration functions are run on separate virtual machines (VMs)
-•	Improved high availability (largely through support for hardware redundancy and fault containment methods such as protected memory spaces for individual processes and process restartability)
-•	Better scalability for large hardware configurations (through a distributed software infrastructure and a two-stage forwarding architecture)
-•	A package based software distribution model (allowing optional features such as multicast routing and MPLS to be installed and removed while the router is in service)
-•	The ability to install package upgrades and patches (potentially while the router remains in service)
-•	A web-based GUI for system management (making use of a generic, XML management interface)
-•	intended for service provider operations
-This software is usually found on the largest of Cisco routers and premium pricing applies. The Cisco CRS, NCS and ASR routers are the current product families.
-CatOS/CatalystOS – acquired when Cisco bought Crescendo communications in the late 1990’s. Used for the now obsolete Catalyst 5000 and 6000/6500 product families.
-•	Although supported for many years because of customer reluctance to upgrade, it is now widely regarded as obsolete
-•	The CLI was unlike any other Cisco IOS product
-Juniper Networks
-Junos is loosely based on FreeBSD. (needs more info here)
-Junos OS
-Avaya
-In June 2016, Avaya announced disagregation of its NOS from their hardware. 
-From the press release: Avaya’s approach to network operating system software is fundamentally different. Avaya has implemented a protocol change at the most foundational layer of the operating system software. This change negates the need for up to 10 legacy protocols (for details see Appendix A) that makes once formidable networking tasks now possible, all while improving performance elements in a switch.
-Avaya NOS
-Arista Networks
-The EOS (Extensible Operating System) is
-•	A single image of EOS that runs on all Arista switches
-•	Uses a Linux kernel
-•	All networking software runs in user processes for compatibility
-•	Full access to Linux operating system – can run most Linux software
-Arista EOS
-Tail-F
-Conf-D is a set of software modules for a wide range of hardware platforms that offers NetCONF and YANG, SNMP and other management APIs.
-Tail-F was acquired by Cisco in 2014 but still sells its Conf-D products pseudo-independently to support existing contracts (and could be a good source of competitor intelligence for Cisco).
-Tail-F 
-Facebook
-Facebook developed its own operating system for switches inside its data centre and then released parts of the code into the public domain via the OpenCompute project.
-FBOSS
-Microsoft SONiC (Azure Cloud Switch)
-Microsoft announced that is has built its own network operating system for whitebox switches in its own data centres.
-Software for Open Networking in the Cloud – SONiC
-HP Enterprise
-HP Enterprise has two operating systems in active development – ProVision and Comware. HP also was a key stakeholder in the OpenSwitch operating system (see below)
-ComWare – HP acquired 3Com to build out its networking business, the ComWare operating system has been at the centre of the HP Networking for big iron. It runs on the chassis-based switches and WAN routers, has a broad range of features and protocols.
-ProVision – This operating system runs on ProCurve network hardware that we developed internally at HP. Mostly focussed on LAN Switching and very popular in campus networks.
-Note that HP Enterprise has a Whitebrand product strategy that offers their own brand of whitebox Ethernet switches running 3rd party operating systems such as Cumulus, PicOS etc. HP Enterprise seems keen to offer a wide range of products so that customers can partner for all their needs.
-OpenSwitch
-OpenSwitch is a community-based, open source network operating system. In June 2016, the project transferred to Linux Foundation (reference). 
-Announced Oct 2015 and a consortium led by HP with notable support from VMware, Arista and Broadcom. Will update when I understand more.
-OpenSwitch
-________________________________________
-Network Applications 
-These are applications that run on a Network Operating System. Since the only NOSs available are Linux, they are all  Linux applications. 
- 
-SnapRoute
-A pre-release product that is “Developer-friendly and operations-focussed L2 & L3 network protocol stack, written in Go, open source and runs on all commoditized network hardware with any open linux operating system. 
-Snap Route
-FBOSS
-FBOSS is Facebook’s software stack for controlling and managing network switches that consists of a number of user-space applications, libraries, and utilities.
-Github- FBOSS
-
-ONIE – BootLoader
-ONL – OS         Similar OS by others are – Broadcom -fastpath, Big Switch Networks' Switch Light,  Cumulus Networks' Cumulus Linux, and Pica8's PicOS.
-Bare Metal switch – Switch + ONIE 
-White Box switch=Bare Metal switch + Operating System (OS)but not integrated..so still a bare metal switch
-Brite box switch – 
-To create vpn profile 
+The Open Compute Project (OCP) is an organization that shares designs of data center products among companies, including Facebook, Intel, Nokia, Google, Apple, Microsoft, Seagate Technology, Dell, Rackspace, Ericsson, Cisco, Juniper Networks, Goldman Sachs, Fidelity, Lenovo and Bank of America.[1][2]
+The Open Compute Project's mission is to design and enable the delivery of the most efficient server, storage and data center hardware designs for scalable computing. "We believe that openly sharing ideas, specifications and other intellectual property is the key to maximizing innovation and reducing operational complexity in the scalable computing space."[3]
+All Facebook Data Centers are 100% OCP: Prineville Data Center, Forest City Data Center, Altoona Data Center, Luleå Data Center (Sweden). Facebook Data Centers under construction: Fort Worth Data Center, Clonee Data Center (Ireland).[4]
+Contents  [hide] 
+1	Details
+2	Litigation
+3	Providers
+4	See also
+5	References
+6	External links
+Details[edit]
+The initiative was announced in April 2011 by Jonathan Heiliger[5] at Facebook to openly share designs of data center products.[6] The effort came out of a redesign of Facebook's data center in Prineville, Oregon.[7] After two years, with regards to a more modular server design, it was admitted that "the new design is still a long way from live data centers".[8] However, some aspects published were used in the Prineville center to improve the energy efficiency, as measured by the power usage effectiveness index defined by The Green Grid.[9]
+The Open Compute Project Foundation is a 501(c)(6) non-profit incorporated in the state of Delaware. Corey Bell serves as the Foundation's CEO. Currently there are 7 members who serve on board of directors which is made up of two individual members and five organizational members. Jason Taylor (Facebook) is the Foundation's president and chairman. Frank Frankovsky (formerly of Facebook and past president and chairman) and Andy Bechtolsheim are the two individual members. In addition to Jason Taylor who represents Facebook, other organizations on the Open Compute board of directors include Intel (Jason Waxman), Goldman Sachs (Don Duet), Rackspace (Mark Roenick), and Microsoft (Bill Laing).[10]
+On March 11, 2015 Apple, Cisco and Juniper Networks joined the project.[11]
+On November 16, 2015 Nokia joined the project.[12]
+On February 23, 2016 Lenovo joined the project.[13]
+On March 9, 2016 Google joined the project.[14]
+Components of the Open Compute Project include:
+Server compute nodes included one for Intel processors and one for AMD processors. In 2013, Calxeda contributed a design with ARM architecture processors.[15]
+Several generations of server designs have been deployed. So far being: Freedom (Intel), Spitfire (AMD), Windmill (Intel E5-2600), Watermark (AMD), Winterfell (Intel E5-2600 v2) and Leopard (Intel E5-2600 v3)[16][17]
+Open Vault storage building blocks offer high disk densities, with 30 drives in a 2U Open Rack chassis designed for easy disk drive replacement. The 3.5 inch disks are stored in two drawers, five across and three deep in each drawer, with connections via serial attached SCSI.[18] This storage is also called Knox, and there is also a cold storage variant where idle disks power down to reduce energy consumption.[19] Another design concept was contributed by Hyve Solutions, a division of Synnex in 2012.[20][21]
+At the OCP Summit 2016 Facebook together with Taiwanese ODM Wistron's spin-off Wiwynn introduced Lightning, a flexible NVMe JBOF (just a bunch of flash), based on the existing Open Vault (Knox) design.[22][23]
+Mechanical mounting system: Open racks have the same outside width (600 mm) and depth as standard 19-inch racks, but are designed to mount wider chassis with a 537 mm width (about 21 inches). This allows more equipment to fit in the same volume and improves air flow. Compute chassis sizes are defined in multiples of an OpenU, which is 48 mm, slightly larger than the typical rack unit.
+Data center designs for energy efficiency, include 277 VAC power distribution that eliminates one transformer stage in typical data centers. A single voltage (12.5 VDC) power supply designed to work with 277 VAC input and 48 VDC battery backup.[9]
+On May 8, 2013, an effort to define an open network switch was announced.[24] The plan was to allow Facebook to load its own operating system software onto the switch. Press reports predicted that more expensive and higher-performance switches would continue to be popular, while less expensive products treated more like a commodity (using the buzzword "top-of-rack") might adopt the proposal.[25]
+A similar project for a custom switch for the Google platform had been rumored, and evolved to use the OpenFlow protocol.[26][27]
+The first switch Open Sourced by Facebook was designed together with Taiwanese ODM Accton using Broadcom Trident II chip and is called Wedge, the Linux OS that it runs is called FBOSS.[28][29] Later switch contributions include "6-pack" and Wedge-100, based on Broadcom Tomahawk chips.[30] Similar switch hardware designs have been contributed by: Edge-Core Networks Corporation (Accton spin-off), Mellanox Technologies, Interface Masters Technologies, Agema Systems.[31] Capable of running ONIE compatible Operating Systems such as Cumulus Linux, Big Switch or Pica8.[32]
+Litigation[edit]
+In March, 2015[33] BladeRoom Group Limited and Bripco (UK) Limited sued Facebook, Emerson Electric Co. and others alleging that Facebook has disclosed BladeRoom and Bripco's trade secrets for prefabricated data centers in the Open Compute Project.[34] Facebook petitioned for the lawsuit to be dismissed,[35] but this was rejected in 2017.[36]
+Providers[edit]
+The promoted vendors include:[37]
+AMAX Information Technologies
+Circle B
+Itochu Techno-Solutions (CTC)
+Hewlett Packard Enterprise
+Hyperscale IT
+Hyve Solutions
+Penguin Computing
+Nokia
+Quanta Computer
+Racklive
+Stack Velocity
+Wiwynn
+See also[edit]
+Novena (computing platform)
+Open-source computing hardware
+OpenPOWER Foundation
+Telecom Infra Project - Facebook sister project focusing on Optical broadband networks and open cellular networks
+References[edit]
+Jump up ^ "How Facebook Changed the Basic Tech That Runs the Internet". 11 Apr 2015.
+Jump up ^ "Incubation Committee". Open Compute. Retrieved 2016-08-19.
+Jump up ^ "Mission and Principles". Open Compute. Retrieved 2016-05-13.
+Jump up ^ Weinberger, Matt (January 25, 2016). "Facebook's newest data center is going to make some big tech companies very nervous". Open Compute. Retrieved 2016-05-16.
+Jump up ^ Heiliger, Jonathan (2015-06-15). "Why I Started the Open Compute Project". Retrieved 18 June 2015.
+Jump up ^ Miller, Rich (April 14, 2011). "Will Open Compute Alter the Data Center Market?". Data Center Knowledge. Retrieved July 9, 2013.
+Jump up ^ Heiliger, Jonathan (April 7, 2011). "Building Efficient Data Centers with the Open Compute Project". Facebook Engineering's notes. Retrieved July 9, 2013.
+Jump up ^ Metz, Cade (January 16, 2013). "Facebook Shatters the Computer Server Into Tiny Pieces". Wired. Retrieved July 9, 2013.
+^ Jump up to: a b Michael, Amir (February 15, 2012). "Facebook's Open Compute Project". Stanford EE Computer Systems Colloquium. Stanford University. (video archive)
+Jump up ^ "Organization and Board". Open Compute. Retrieved 2015-09-12.
+Jump up ^ Babcock, Charles (March 11, 2015). "Open Compute: Apple, Cisco Join While HP Expands". Retrieved March 11, 2015.
+Jump up ^ "Nokia Networks joins Open Compute Project to advance its AirFrame Data Center Solution". November 16, 2015.
+Jump up ^ "Lenovo joins Open Compute Project". February 23, 2016.
+Jump up ^ "Google joins the Open Compute Project". March 9, 2016.
+Jump up ^ Schnell, Tom (January 16, 2013). "ARM Server Motherboard Design for Open Vault Chassis Hardware v0.3 MB-draco-hesperides-0.3" (PDF). Retrieved July 9, 2013.
+Jump up ^ Data Center Knowledge (April 28, 2016). "Guide to Facebook’s Open Source Data Center Hardware". Retrieved May 13, 2016.
+Jump up ^ Register, The (January 17, 2013). "Facebook rolls out new web and database server designs". Retrieved May 13, 2016.
+Jump up ^ Mike Yan and Jon Ehlen (January 16, 2013). "Open Vault Storage Hardware V0.7 OR-draco-bueana-0.7" (PDF). Retrieved July 9, 2013.
+Jump up ^ "Under the hood: Facebook’s cold storage system". May 4, 2015. Retrieved May 13, 2016.
+Jump up ^ "Hyve Solutions Contributes Storage Design Concept to OCP Community". News release. January 17, 2013. Retrieved July 9, 2013.
+Jump up ^ Malone, Conor (January 15, 2012). "Torpedo Design Concept Storage Server for Open Rack Hardware v0.3 ST-draco-chimera-0.3" (PDF). Retrieved July 9, 2013.
+Jump up ^ Petersen, Chris (March 9, 2016). "Introducing Lightning: A flexible NVMe JBOF". Retrieved May 13, 2016.
+Jump up ^ "Wiwynn Showcases All-Flash Storage Product with Leading-edge NVMe Technology". March 9, 2016. Retrieved May 13, 2016.
+Jump up ^ Jay Hauser for Frank Frankovsky (May 8, 2013). "Up next for the Open Compute Project: The Network". Open Compute blog. Retrieved June 20, 2014.
+Jump up ^ Chernicoff, David (May 9, 2013). "Can Open Compute change network switching?". ZDNet. Retrieved July 9, 2013.
+Jump up ^ Metz, Cade (May 8, 2013). "Facebook Rattles Networking World With ‘Open Source’ Gear". Wired. Retrieved July 9, 2013.
+Jump up ^ Levy, Steven (April 17, 2012). "Going With the Flow: Google’s Secret Switch to the Next Wave of Networking". Wired. Retrieved July 9, 2013.
+Jump up ^ "Introducing "Wedge" and "FBOSS," the next steps toward a disaggregated network". Meet the engineers who code Facebook. June 18, 2014. Retrieved 2016-05-13.
+Jump up ^ "Facebook Open Switching System ("FBOSS") and Wedge in the open". Meet the engineers who code Facebook. March 10, 2015. Retrieved 2016-05-13.
+Jump up ^ "Opening designs for 6-pack and Wedge 100". Meet the engineers who code Facebook. March 9, 2016. Retrieved 2016-05-13.
+Jump up ^ "Accepted or shared hardware specifications". Open Compute. Retrieved 2016-05-13.
+Jump up ^ "Current Network Operating System (NOS) List". Open Compute. Retrieved 2016-05-13.
+Jump up ^ "BladeRoom Group Limited et al v. Facebook, Inc.". Justia. Retrieved 18 February 2017.
+Jump up ^ "ORDER granting in part and denying in part 128 Motion to Dismiss". Justia. Retrieved 18 February 2017.
+Jump up ^ Greene, Kat (10 May 2016). "Facebook Wants Data Center Trade Secrets Suit Tossed". Law360. Retrieved 8 March 2017.
+Jump up ^ SVERDLIK, YEVGENIY (17 February 2017). "Court Throws Out Facebook’s Motion to Dismiss Data Center Design Lawsuit". Data center Knowledge. Retrieved 8 March 2017.
+Jump up ^ open compute project solution providers
+External links[edit]
+Open Compute Project (Official Website)
+	Wikimedia Commons has media related to Data Centers.
+Data Centers
+Prineville Data Center
+Forest City Data Center
+Altoona Data Center
+Luleå Data Center (Sweden)
+Fort Worth Data Center
+Clonee Data Center (Ireland)
+Videos
+HC23-T2: The Open Compute Project on YouTube, Hot Chips 23, 2011 2.5 Hour Tutorial
+Facebook Open Compute Server on YouTube, Facebook V1 Open Compute Server
+Facebook V2 Windmill Server on YouTube
+Hyve: Adapting Facebook's Servers for Your Data Center on YouTube, Open Compute starts at 5:40
